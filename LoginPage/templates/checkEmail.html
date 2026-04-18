@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>checkEmail</title>
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <h2 class="inputInstructionLogin">Email Verification</h2>
+        <div class="input">
+            <label for="username">Please check your email for the reset code.</label>
+        <br>
+            <button type="button" onclick="window.location.href='/recovercode'">Next</button>
+        <br>    
+        <button type="button" onclick="window.location.href='/recover'">Resend code</button>
+        </div>
+        {% if error %}
+            <div class="error" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+    </div>
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            document.documentElement.style.setProperty('--mouse-x', `${x}%`);
+            document.documentElement.style.setProperty('--mouse-y', `${y}%`);
+        });
+    </script>
+</body>
+</html>

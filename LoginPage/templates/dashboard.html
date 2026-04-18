@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>dashboard</title>
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-look">
+        <h2 class="inputInstructionDashboard">Dashboard</h2>
+    <div class="dashboard-container">
+        <h2>Welcome, {{ username }}!</h2>
+        <p>This is your dashboard. You can add your dashboard content here.</p>
+        <button type="button" onclick="window.location.href='/login'">Logout</button>
+    </div>
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 10;
+            const y = (e.clientY / window.innerHeight) * 10;
+            document.documentElement.style.setProperty('--mouse-x', `${x}%`);
+            document.documentElement.style.setProperty('--mouse-y', `${y}%`);
+        });
+    </script>
+</body>
+</html>

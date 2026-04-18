@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Registration</title>
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="registration-look">
+        <h2 class="inputInstructionRegistration">Registration</h2>
+        <form method="POST" action="/registration">
+            <div class="input">
+                <div class="input-boxes">
+                <input type="text" class="form-control-name" id="Firstname" name="Firstname" placeholder="first name" required>
+
+                
+                
+                <input type="text" class="form-control-name" style="font-family: cursive;" id="Lastname" name="Lastname" placeholder="last name">
+
+
+
+                <input type="text" class="form-control" style="font-family: cursive;" id="username" name="username" placeholder="username" required>
+
+
+                <input type="text" class="form-control" style="font-family: cursive;" id="Email" name="Email" placeholder="email" required>
+
+
+
+                <input type="password" class="form-control" style="font-family: cursive;" id="password" name="password" placeholder="password" required>
+                </div>
+
+                <button class="frontpage" type="submit">Register</button>
+                
+            </div>
+        </form>
+        {% if error %}
+            <div class ="error" role="alert"
+                {% if error == "Username already exists" %}
+                    Username already exists. Please choose a different username.
+                {% elif error == "Email already exists" %}
+                    Email already exists. Please use a different email address.
+                {% else %}
+                    Unknown error occurred. Please try again.
+                {% endif %}
+
+
+        {% endif %}
+
+        {% if success %}
+            <div class="success" role="alert">
+                Registration successful! You can now <a href="/login">log in</a>.
+            </div>
+
+        {% endif %}
+            <div class="login-button">
+                <button type="button" onclick="window.location.href='/login'">Back to Login</button>
+            </div>
+    </div>
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            document.documentElement.style.setProperty('--mouse-x', `${x}%`);
+            document.documentElement.style.setProperty('--mouse-y', `${y}%`);
+        });
+    </script>
+</body>
+</html>

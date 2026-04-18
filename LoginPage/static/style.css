@@ -1,0 +1,275 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+    background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255, 100, 150, 0.6) 0%, rgba(255, 80, 120, 0.3) 8%, rgba(30, 10, 50, 0.6) 20%, #0a0005 100%);
+    background-size: 300% 300%;
+    background-attachment: default;
+    min-height: 100vh;
+    transition: --mouse-x 0.05s linear, --mouse-y 0.05s linear;
+}
+.login-container {
+    width: 300px;
+    margin: 100px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    background: radial-gradient(ellipse at 30% 50%, #1a0033 0%, #0a0015 25%, #000000 50%, #0a0015 75%, #1a0033 100%);
+    background-size: 300% 300%;
+    animation: blackholeRotate 8s linear infinite;
+    position: relative;
+}
+
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, rgba(255, 100, 150, 0.1) 0%, transparent 70%);
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ffffff;
+    position: relative;
+    z-index: 1;
+    font-size: 28px;
+    font-weight: 700;
+}
+.registration-look {
+    width: 450px;
+    margin: 60px auto;
+    padding: 40px;
+    border: 1px solid #d6d6d6;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    background: radial-gradient(ellipse at 30% 50%, #1a0033 0%, #0a0015 25%, #000000 50%, #0a0015 75%, #1a0033 100%);
+    background-size: 300% 300%;
+    animation: blackholeRotate 8s linear infinite;
+    position: relative;
+}
+
+.registration-look::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, rgba(95, 31, 51, 0.1) 0%, transparent 70%);
+    border-radius: 12px;
+    pointer-events: none;
+}
+.registration-look h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: cursive;
+    color: #ffffff;
+    position: relative;
+    z-index: 1;
+    font-size: 32px;
+    font-weight: 700;
+}
+.inputInstructionRegistration {
+    font-family: cursive;
+    font-size: 32px;
+    color: #ffffff;
+    position: relative;
+    z-index: 1;
+    font-weight: 700;
+}
+
+.inputInstructionLogin {
+    font-family: cursive;
+    font-size: 28px;
+    color: #ffffff;
+    position: relative;
+    z-index: 1;
+}
+.input {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.input label {
+    display: block;
+    color: #e0e0e0;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-weight: 500;
+    font-size: 14px;
+}
+.input-boxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+.form-control-name {
+    grid-column: span 1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-control {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+}
+input {
+    padding: 11px 14px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 2px solid rgba(255, 150, 180, 0.4);
+    color: #000;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+input::placeholder {
+    color: #999;
+    opacity: 0.8;
+}
+
+input:focus {
+    background-color: rgba(255, 255, 255, 1);
+    border-color: #ff6496;
+    box-shadow: 0 0 12px rgba(255, 100, 150, 0.4);
+    outline: none;
+}
+
+button.frontpage{
+    margin-top: 0.15em;
+    padding-top: 0.15em;
+}
+
+button {
+    background: linear-gradient(135deg, #ff6496 0%, #ff3366 100%);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    margin: 6px 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 15px rgba(255, 100, 150, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #ff7aad 0%, #ff5588 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 100, 150, 0.5);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(255, 100, 150, 0.3);
+}
+.login-button {
+    text-align: center;
+    margin-top: 5px;
+}
+
+div.error {
+    color: #d42c2c;
+    background-color: rgba(181, 184, 189, 0.95);
+    border-radius: 0.5em;
+    border: 2px solid #ff6496;
+    margin-top: 1em;
+    padding: 12px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 15px rgba(255, 100, 150, 0.3);
+}
+
+div.success {
+    color: #000;
+    background-color: rgba(100, 255, 150, 0.95);
+    border-radius: 0.5em;
+    border: 2px solid #64ff96;
+    margin-top: 1em;
+    padding: 12px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 15px rgba(100, 255, 150, 0.3);
+}
+
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes subtle-float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes blackholeRotate {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 100% 100%;
+    }
+}
+
+div.dashboard-container {
+    width: 400px;
+    margin: 100px auto;
+    padding: 31px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1), 0 0 1px rgba(0, 0, 0, 0.05);
+    animation: fadeInSlideUp 0.6s ease-out;
+    transition: box-shadow 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+div.dashboard-container:hover {
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.05);
+    animation: subtle-float 2s ease-in-out infinite;
+}
+
+div.dashboard-container h2 {
+    color: #2c3e50;
+    font-weight: 600;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #db3434;
+    padding-bottom: 10px;
+    animation: fadeInSlideUp 0.8s ease-out 0.2s both;
+}
+
+div.dashboard-container p {
+    color: #34495e;
+    line-height: 1.6;
+    animation: fadeInSlideUp 0.8s ease-out 0.4s both;
+}
